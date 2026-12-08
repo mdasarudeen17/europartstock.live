@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'B9hyNdoQiiNOsIgqothNNgVTzSr1';
+    }
+    match /parts/{partId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll(['partNo', 'brand', 'oe', 'qty'])
+        && request.resource.data.partNo is string
+        && request.resource.data.brand is string
+        && request.resource.data.oe is string
+        && request.resource.data.qty is int
+        && request.resource.data.qty >= 0;
+      allow delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
