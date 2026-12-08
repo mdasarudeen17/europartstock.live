@@ -5,6 +5,8 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn() && request.auth.uid == 'B9hyNdoQiiNOsIgqothNNgVTzSr1';
     }
+
+    // Authenticated users can view live stock; only the designated admin can change it.
     match /parts/{partId} {
       allow read: if signedIn();
       allow create, update: if isAdmin()
