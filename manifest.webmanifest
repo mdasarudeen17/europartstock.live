@@ -1,10 +1,19 @@
 {
-  "name": "Europart Daily Stock",
-  "short_name": "Europart Stock",
-  "description": "Live Europart parts availability",
-  "start_url": "./",
-  "scope": "./",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#1769d2"
+  "name": "Europart Daily Stock",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Europart Stock",
+  "start_url": "/",
+  "theme_color": "#1769d2",
+  "id": "/europart-daily-stock",
+  "description": "Live Europart parts availability and stock management",
+  "lang": "en",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ]
 }
