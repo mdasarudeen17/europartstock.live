@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#292c30"/>
+      <stop offset="1" stop-color="#111315"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="508" height="508" rx="76" fill="url(#bg)" stroke="#55585b" stroke-width="4"/>
 
-  <g fill="#15151f">
-    <text x="88" y="228" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="124" font-weight="900" letter-spacing="-8">EURO</text>
-    <text x="88" y="367" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="124" font-weight="900" letter-spacing="-8">PART</text>
+  <g fill="#ffffff" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900">
+    <text x="84" y="257" font-size="105" letter-spacing="-7">EURO</text>
+    <text x="84" y="329" font-size="105" letter-spacing="-7">PART</text>
   </g>
 
-  <g fill="none" stroke="#15151f" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M356 173l66-66"/>
-    <path d="M327 150l142 142"/>
-    <path d="M310 188l145 145"/>
-    <path d="M298 228l119 119"/>
-    <path d="M300 270l66 66"/>
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M305 205 L365 265 L438 188"/>
+    <path d="M302 203 L432 333"/>
+    <path d="M296 242 L394 340"/>
+    <path d="M296 282 L356 342"/>
   </g>
-
-  <g fill="#15151f">
-    <path d="M395 109c7 0 14 3 19 8l18 18c10 10 10 27 0 37l-69 69-35-35 67-67v-30z"/>
-    <path d="M438 176v68c0 13-10 23-23 23h-17v-59z"/>
-  </g>
+  <path fill="#ffffff" d="M439 214v58c0 12-9 21-21 21h-2v-55z"/>
 </svg>
