@@ -18,6 +18,18 @@ service cloud.firestore {
         && request.resource.data.qty >= 0;
       allow delete: if isAdmin();
     }
+
+    // Upload metadata is visible to signed-in viewers and writable only by the admin.
+    match /meta/{metaId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && metaId == 'stock'
+        && request.resource.data.keys().hasAll(['lastUploadedAt', 'uploadedBy', 'recordCount'])
+        && request.resource.data.lastUploadedAt is timestamp
+        && request.resource.data.uploadedBy == request.auth.uid
+        && request.resource.data.recordCount is int
+        && request.resource.data.recordCount >= 0;
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
