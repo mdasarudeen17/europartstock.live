@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="64" fill="#ffffff"/>
-  <g fill="#111111" font-family="Arial Black,Arial,sans-serif" font-weight="900">
-    <text x="30" y="245" font-size="150" letter-spacing="-12">EURO</text>
-    <text x="30" y="392" font-size="150" letter-spacing="-12">PART</text>
+  <rect width="512" height="512" rx="76" fill="#ffffff"/>
+
+  <!-- Europart wordmark -->
+  <g fill="#111111">
+    <text x="28" y="216" font-family="Arial,Helvetica,sans-serif" font-size="126" font-weight="900" letter-spacing="-9">EURO</text>
+    <text x="28" y="342" font-family="Arial,Helvetica,sans-serif" font-size="126" font-weight="900" letter-spacing="-9">PART</text>
   </g>
+
+  <!-- Europart angular arrow mark -->
   <g fill="none" stroke="#111111" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M354 128l92 92"/>
-    <path d="M330 154l116 116"/>
-    <path d="M302 182l144 144"/>
+    <path d="M342 118 L452 228"/>
+    <path d="M318 152 L452 286"/>
+    <path d="M306 196 L444 334"/>
+    <path d="M306 244 L400 338"/>
   </g>
-  <g fill="#1769d2">
-    <path d="M338 112h82a24 24 0 0 1 24 24v82z"/>
+  <g fill="#111111">
+    <path d="M390 112 L470 112 L470 192 L446 192 L446 136 L390 136 Z"/>
   </g>
 </svg>
