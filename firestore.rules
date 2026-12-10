@@ -3,10 +3,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
-      return signedIn() && request.auth.uid == 'B9hyNdoQiiNOsIgqothNNgVTzSr1';
+      return signedIn() && (
+        request.auth.uid == 'B9hyNdoQiiNOsIgqothNNgVTzSr1'
+        || request.auth.uid == 'LgNPMROScGSTvjf6RwZSP4XVNpg1'
+      );
     }
 
-    // Authenticated users can view live stock; only the designated admin can change it.
+    // Authenticated users can view live stock; only designated admins can change it.
     match /parts/{partId} {
       allow read: if signedIn();
       allow create, update: if isAdmin()
@@ -19,7 +22,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Upload metadata is visible to signed-in viewers and writable only by the admin.
+    // Upload metadata is visible to signed-in viewers and writable only by admins.
     match /meta/{metaId} {
       allow read: if signedIn();
       allow create, update: if isAdmin() && metaId == 'stock'
