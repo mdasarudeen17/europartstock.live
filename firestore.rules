@@ -6,6 +6,7 @@ service cloud.firestore {
       return signedIn() && (
         request.auth.uid == 'B9hyNdoQiiNOsIgqothNNgVTzSr1'
         || request.auth.uid == 'LgNPMROScGSTvjf6RwZSP4XVNpg1'
+        || request.auth.uid == 'XXzU7hqU5Jbnzk5sSfCzPIRmmDf1'
       );
     }
 
