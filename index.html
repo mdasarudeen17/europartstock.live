@@ -33,7 +33,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth,onAuthStateChanged,signInWithEmailAndPassword,GoogleAuthProvider,OAuthProvider,signInWithPopup,setPersistence,browserLocalPersistence,sendPasswordResetEmail,signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore,getDocs,collection,onSnapshot,doc,setDoc,deleteDoc,writeBatch,serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const config={apiKey:'AIzaSyBtCKcTQT8xuUj4Yg-KWCBAz-LjbVSkT-I',authDomain:'europart-daily-stock-ush8gy.firebaseapp.com',projectId:'europart-daily-stock-ush8gy',storageBucket:'europart-daily-stock-ush8gy.firebasestorage.app',messagingSenderId:'62225928915',appId:'1:62225928915:web:7565a75b32f3fc18c3ba26'};
-const ADMIN_UIDS=['B9hyNdoQiiNOsIgqothNNgVTzSr1','LgNPMROScGSTvjf6RwZSP4XVNpg1'],LOW=5,app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
+const ADMIN_UIDS=['B9hyNdoQiiNOsIgqothNNgVTzSr1','LgNPMROScGSTvjf6RwZSP4XVNpg1','XXzU7hqU5Jbnzk5sSfCzPIRmmDf1'],LOW=5,app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s);
 const S={user:null,isAdmin:false,tab:'stock',page:'',parts:[],loaded:false,unsub:null,metaUnsub:null,lastUploadedAt:null,query:'',brandFilter:'',brandPage:'',adminQuery:'',pageSize:60,importRows:null,importErrors:[],importFile:''};
 function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('europart-theme',theme);$('meta[name="theme-color"]').content=theme==='dark'?'#12161d':'#f5f7fb';}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
